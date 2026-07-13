@@ -1,0 +1,1 @@
+../../bundles/tests/.rhiza/tests/README.md

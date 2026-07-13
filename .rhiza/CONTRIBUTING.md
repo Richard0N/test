@@ -1,0 +1,1 @@
+../bundles/legal/.rhiza/CONTRIBUTING.md

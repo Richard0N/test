@@ -1,0 +1,1 @@
+../bundles/legal/.rhiza/CODE_OF_CONDUCT.md

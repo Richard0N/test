@@ -1,0 +1,78 @@
+[project]
+name = "rhiza"
+version = "1.1.3"
+description = "Reusable configuration templates for modern Python projects"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Thomas Schmelzer" }
+]
+keywords = ["templates", "configuration", "ci", "ruff"]
+classifiers = [
+    # Deliberate PyPI kill-switch: rhiza_release.yml skips publish when this classifier is present.
+    # Remove it to enable publishing (after configuring PyPI Trusted Publisher for the repository).
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[dependency-groups]
+lint = [
+    #"ruff>=0.4,<1.0",
+    #"interrogate>=1.7,<2.0",
+    #"pre-commit>=3.7,<5.0",
+]
+test = [
+    "pytest>=9,<10",
+    "python-dotenv>=1,<2",
+    "pyyaml>=6.0.1,<7.0",
+    "defusedxml>=0.7,<1",
+    "packaging>=26,<27",
+]
+docs = [
+    # Declared so deptry can resolve the notebook imports in docs/notebooks/.
+    # The notebook also pins these via its PEP 723 header.
+    "marimo>=0.18.0,<1.0",   # Reactive notebook runtime for book/ examples (v0.18+ for streaming, <1.0 for API stability)
+    "numpy>=2.4.0,<3.0",     # Numerical computing for notebook data analysis (v2.4+ includes 2.0 improvements, <3.0 avoids breaking changes)
+    "plotly>=6.5.0,<7.0",    # Interactive visualization in notebooks (v6.5+ mature features, <7.0 for API stability)
+    "pandas>=3,<3.1",        # Data manipulation for notebook examples (v3+ for modern APIs, <3.1 conservative after major release)
+]
+typecheck = [
+    # Type checkers for `make typecheck` (uv run ty / mypy). Formerly shipped in
+    # .rhiza/requirements/tools.txt; kept here as a group pending migration into the
+    # rhiza-tools package (which will own the type-checking tooling downstream).
+    "ty>=0.0.30",
+    "mypy==2.1.0",
+    "typer==0.26.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/jebel-quant/rhiza"
+Repository = "https://github.com/jebel-quant/rhiza"
+Issues = "https://github.com/jebel-quant/rhiza/issues"
+
+[tool.deptry.package_module_name_map]
+# uvx runs deptry without the project deps installed, so it cannot read each
+# package's metadata to resolve the import module name. Declaring the mappings
+# explicitly silences the "Assuming the corresponding module name ..." warnings.
+pyyaml = "yaml"
+pytest = "pytest"
+python-dotenv = "dotenv"
+defusedxml = "defusedxml"
+packaging = "packaging"
+marimo = "marimo"
+numpy = "numpy"
+plotly = "plotly"
+pandas = "pandas"
+ty = "ty"
+mypy = "mypy"
+typer = "typer"

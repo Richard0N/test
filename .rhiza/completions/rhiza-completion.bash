@@ -1,0 +1,1 @@
+../../bundles/core/.rhiza/completions/rhiza-completion.bash
